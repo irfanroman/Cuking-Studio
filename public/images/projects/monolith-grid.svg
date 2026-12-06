@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" fill="none">
+  <rect width="960" height="620" fill="#F2EFE8"/>
+  <rect x="40" y="40" width="880" height="540" stroke="#141414" stroke-width="1.5"/>
+  <line x1="40" y1="92" x2="920" y2="92" stroke="#141414"/>
+  <text x="72" y="72" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="2">MONOLITH PRESS // RESPONSIVE EDITORIAL BREAKPOINTS</text>
+
+  <!-- Desktop View -->
+  <rect x="72" y="128" width="540" height="412" fill="#E6E1D8" stroke="#141414" stroke-width="1.2"/>
+  <line x1="248" y1="128" x2="248" y2="540" stroke="#141414"/>
+  <text x="96" y="164" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="700">STICKY INDEX</text>
+  <rect x="96" y="188" width="116" height="8" fill="#52504C"/>
+  <rect x="96" y="208" width="96" height="8" fill="#52504C"/>
+  <rect x="96" y="228" width="124" height="8" fill="#307768"/>
+
+  <rect x="276" y="156" width="308" height="176" fill="#307768"/>
+  <rect x="276" y="356" width="212" height="18" fill="#141414"/>
+  <rect x="276" y="388" width="296" height="8" fill="#52504C"/>
+  <rect x="276" y="406" width="272" height="8" fill="#52504C"/>
+  <rect x="276" y="424" width="248" height="8" fill="#52504C"/>
+
+  <!-- Mobile Breakpoint Companion -->
+  <rect x="652" y="128" width="236" height="412" fill="#141414"/>
+  <rect x="672" y="148" width="196" height="372" fill="#F2EFE8"/>
+  <rect x="692" y="172" width="156" height="16" fill="#141414"/>
+  <rect x="692" y="204" width="156" height="148" fill="#307768"/>
+  <rect x="692" y="372" width="132" height="10" fill="#141414"/>
+  <rect x="692" y="394" width="156" height="6" fill="#52504C"/>
+  <rect x="692" y="410" width="144" height="6" fill="#52504C"/>
+  <rect x="692" y="462" width="156" height="36" fill="#141414"/>
+</svg>

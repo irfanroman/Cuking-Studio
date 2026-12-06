@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#080808"/>
+  <rect x="48" y="48" width="1104" height="534" stroke="#262626" stroke-width="2"/>
+  <line x1="48" y1="132" x2="1152" y2="132" stroke="#262626" stroke-width="1.5"/>
+  <text x="84" y="100" fill="#F5F5F5" font-family="Inter, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2">CUKING STUDIO.</text>
+  <text x="84" y="290" fill="#F5F5F5" font-family="Inter, Helvetica, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="-4">CUKING STUDIO.</text>
+  <text x="84" y="370" fill="#A0A0A0" font-family="Inter, Helvetica, Arial, sans-serif" font-size="26" font-weight="400">Independent Digital Design Studio — Application &amp; Web Design</text>
+  <text x="84" y="534" fill="#F5F5F5" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="2">DESIGN WITH INTENTION.</text>
+</svg>

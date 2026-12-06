@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GridRule from '../components/ui/GridRule.astro';
+import EditorialButton from '../components/ui/EditorialButton.astro';
+import { SITE_CONFIG } from '../lib/site-config.js';
+---
+
+<BaseLayout
+  title={`404 — Page Not Found | ${SITE_CONFIG.name}`}
+  description="The page you requested could not be found."
+  canonicalPath="/404"
+  isHome={false}
+>
+  <section
+    data-theme="dark"
+    aria-labelledby="error-heading"
+    class="bg-canvas py-20 text-ink md:py-28 lg:py-36"
+  >
+    <div class="swiss-container">
+      <GridRule starPosition="centerLeft" class="mb-12" />
+
+      <div class="swiss-grid items-end gap-y-8">
+        <div class="col-span-4 md:col-span-8 lg:col-span-8">
+          <p class="editorial-label mb-4 text-ink-subtle">
+            Error // Missing Route
+          </p>
+          <h1 id="error-heading" class="display-masthead uppercase text-ink">
+            <span class="block font-bold">404</span>
+            <span class="block pl-8 font-normal text-[0.55em] sm:pl-20">
+              PAGE NOT FOUND
+            </span>
+          </h1>
+        </div>
+
+        <div class="col-span-4 md:col-span-6 lg:col-span-4 space-y-6 lg:border-l lg:border-rule lg:pl-6">
+          <p class="m-0 text-sm leading-[1.65] text-ink-subtle md:text-base">
+            The index entry or case study you were looking for has moved or does not exist. Return to the studio front page or browse our selected design studies.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <EditorialButton href="/" variant="primary" arrow="right">
+              Back to Homepage
+            </EditorialButton>
+            <EditorialButton href="/#work" variant="outline" arrow="up-right">
+              Selected Work
+            </EditorialButton>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

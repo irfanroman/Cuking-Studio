@@ -1,0 +1,35 @@
+[
+  {
+    "id": "review-01",
+    "quote": "Cuking Studio brought immediate structural clarity to our flagship mobile application. Every flow, edge state, and Figma token was documented with rare precision—our engineers implemented the handoff without a single guesswork meeting.",
+    "author": "Nadia Pratama",
+    "role": "Head of Product",
+    "company": "Northline Labs (Sample)",
+    "serviceTag": "Application Design & System Handoff",
+    "verified": false,
+    "placeholderNotice": "Sample Placeholder — Unverified",
+    "initials": "NP"
+  },
+  {
+    "id": "review-02",
+    "quote": "Instead of handing us another SaaS template, they treated our website redesign like an editorial publication. The typography, pacing, and interactive prototype elevated how enterprise buyers perceive our product from the very first screen.",
+    "author": "Raka Wijaya",
+    "role": "Co-Founder",
+    "company": "AtelierMetric (Sample)",
+    "serviceTag": "Website Design & Prototyping",
+    "verified": false,
+    "placeholderNotice": "Sample Placeholder — Unverified",
+    "initials": "RW"
+  },
+  {
+    "id": "review-03",
+    "quote": "Their discipline around user flows and accessible contrast transformed a dense operations dashboard into an interface our field teams genuinely enjoy using every day.",
+    "author": "Clara Hendrawan",
+    "role": "Operations Lead",
+    "company": "Sora Logistics (Sample)",
+    "serviceTag": "Dashboard UI/UX Design",
+    "verified": false,
+    "placeholderNotice": "Sample Placeholder — Unverified",
+    "initials": "CH"
+  }
+]

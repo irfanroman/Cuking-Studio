@@ -1,0 +1,273 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GridRule from '../../components/ui/GridRule.astro';
+import StarNode from '../../components/ui/StarNode.astro';
+import CapabilityTag from '../../components/ui/CapabilityTag.astro';
+import EditorialButton from '../../components/ui/EditorialButton.astro';
+import { SITE_CONFIG } from '../../lib/site-config.js';
+
+export async function getStaticPaths() {
+  const rawProjects = await getCollection('projects');
+  const sorted = rawProjects.sort((a, b) => a.data.order - b.data.order);
+
+  return sorted.map((project, index) => {
+    const nextProject = sorted[(index + 1) % sorted.length];
+    return {
+      params: { slug: project.id },
+      props: { project, nextProject },
+    };
+  });
+}
+
+const { project, nextProject } = Astro.props;
+const { data } = project;
+
+const caseStudySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: `${data.title} — ${SITE_CONFIG.name}`,
+  description: data.summary,
+  creator: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.name,
+  },
+  dateCreated: data.year,
+};
+---
+
+<BaseLayout
+  title={`${data.title} — Case Study | ${SITE_CONFIG.name}`}
+  description={data.summary}
+  canonicalPath={`/work/${project.id}`}
+  ogImage={data.coverImage}
+  isHome={false}
+  structuredData={caseStudySchema}
+>
+  <article>
+    <!-- Dark Masthead Band Seamless with Header -->
+    <div data-theme="dark" class="bg-canvas pt-8 pb-14 text-ink md:pt-12 md:pb-20">
+      <div class="swiss-container">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-8">
+          <a
+            href="/#work"
+            class="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-ink no-underline transition-opacity hover:opacity-75"
+          >
+            <span aria-hidden="true" class="transition-transform duration-200 group-hover:-translate-x-0.5">←</span>
+            <span>Back to Selected Work</span>
+          </a>
+
+          <div class="flex items-center gap-2.5">
+            <span class="editorial-label text-ink">{data.category}</span>
+            <span class="text-xs text-ink-subtle">·</span>
+            <span class="editorial-label text-ink-subtle">{data.year}</span>
+            {data.isSample && (
+              <span class="border border-control bg-secondary px-2.5 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-ink-subtle">
+                {data.sampleLabel}
+              </span>
+            )}
+          </div>
+        </div>
+
+        <GridRule starPosition="left" class="mb-10 md:mb-14" />
+
+        <header class="swiss-grid items-end gap-y-8">
+          <div class="col-span-4 md:col-span-8 lg:col-span-8">
+            <p class="editorial-label mb-3 text-ink-subtle">
+              Case Study // 0{data.order}
+            </p>
+            <h1 class="display-section font-bold uppercase text-ink" data-animate="heading">
+              <span class="reveal-mask">
+                <span class="reveal-line block">{data.title}</span>
+              </span>
+            </h1>
+            <p class="mt-4 max-w-2xl text-lg font-medium leading-[1.4] text-ink-subtle md:text-xl">
+              {data.subtitle}
+            </p>
+          </div>
+
+          <div class="col-span-4 md:col-span-8 lg:col-span-4 lg:border-l lg:border-rule lg:pl-6">
+            <p class="m-0 text-sm leading-[1.65] text-ink-subtle">
+              {data.summary}
+            </p>
+          </div>
+        </header>
+
+        <div class="mt-10 grid grid-cols-2 gap-6 border-y border-rule py-6 sm:grid-cols-4 md:mt-14">
+          <div>
+            <p class="editorial-label text-ink-subtle">Discipline</p>
+            <p class="mt-1.5 text-sm font-semibold text-ink">{data.category}</p>
+          </div>
+          <div>
+            <p class="editorial-label text-ink-subtle">Year &amp; Status</p>
+            <p class="mt-1.5 text-sm font-semibold text-ink">
+              {data.year} · {data.isSample ? 'Studio Concept' : 'Client Release'}
+            </p>
+          </div>
+          <div>
+            <p class="editorial-label text-ink-subtle">Timeline</p>
+            <p class="mt-1.5 text-sm font-semibold text-ink">{data.timeline}</p>
+          </div>
+          <div>
+            <p class="editorial-label text-ink-subtle">Primary Tools</p>
+            <p class="mt-1.5 text-sm font-semibold text-ink">{data.tools.join(', ')}</p>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center gap-2">
+          <span class="editorial-label mr-2 text-ink-subtle">Deliverables:</span>
+          {data.deliverables.map((item, idx) => (
+            <CapabilityTag active={idx === 0}>{item}</CapabilityTag>
+          ))}
+        </div>
+
+        <figure class="m-0 mt-10 md:mt-14" data-animate="image">
+          <div class="aspect-[16/9] overflow-hidden rounded-none border border-control bg-secondary">
+            <img
+              src={data.coverImage}
+              alt={data.coverAlt}
+              width="1600"
+              height="1202"
+              loading="eager"
+              decoding="async"
+              class="h-full w-full object-cover object-top"
+            />
+          </div>
+          <figcaption class="mt-3 flex items-center justify-between text-xs text-ink-subtle">
+            <span>Fig 01 — Primary Interface Showcase ({data.title})</span>
+            <span class="editorial-label">UI / UX</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Light Editorial Narrative & Exploration Body -->
+    <div class="bg-canvas py-16 text-ink md:py-24">
+      <div class="swiss-container">
+        <div class="space-y-14 md:space-y-20">
+          <section aria-labelledby="cs-overview" class="swiss-grid items-start gap-y-4">
+            <div class="col-span-4 md:col-span-3 lg:col-span-4 flex items-center gap-2.5">
+              <StarNode size={12} />
+              <h2 id="cs-overview" class="editorial-label m-0 font-bold text-ink">
+                01 // Project Overview
+              </h2>
+            </div>
+            <div class="col-span-4 md:col-span-5 lg:col-span-8">
+              <p class="editorial-indent m-0 text-base leading-[1.7] text-ink md:text-lg">
+                {data.overview}
+              </p>
+            </div>
+          </section>
+
+          <div class="rule-h" data-animate="rule" aria-hidden="true"></div>
+
+          <div class="swiss-grid items-start gap-y-10">
+            <section aria-labelledby="cs-challenge" class="col-span-4 md:col-span-4 lg:col-span-6 lg:pr-8">
+              <h2 id="cs-challenge" class="editorial-label font-bold text-ink">
+                02 // The Challenge
+              </h2>
+              <p class="mt-4 text-[0.9375rem] leading-[1.7] text-ink-subtle md:text-base">
+                {data.challenge}
+              </p>
+            </section>
+
+            <section aria-labelledby="cs-approach" class="col-span-4 md:col-span-4 lg:col-span-6 lg:border-l lg:border-rule lg:pl-8">
+              <h2 id="cs-approach" class="editorial-label font-bold text-ink">
+                03 // Design Approach
+              </h2>
+              <p class="mt-4 text-[0.9375rem] leading-[1.7] text-ink-subtle md:text-base">
+                {data.approach}
+              </p>
+            </section>
+          </div>
+        </div>
+
+        <section aria-labelledby="cs-exploration" class="mt-16 md:mt-24">
+          <GridRule starPosition="centerRight" class="mb-10 md:mb-14" />
+
+          <div class="mb-8">
+            <p class="editorial-label text-ink-subtle">04 // Interface Exploration</p>
+            <h2 id="cs-exploration" class="mt-2 text-2xl font-bold uppercase tracking-[-0.02em] text-ink md:text-3xl">
+              System Anatomy &amp; Key Interaction Decisions
+            </h2>
+          </div>
+
+          {data.detailImages.map((img) => (
+            <figure class="m-0 mb-12" data-animate="image">
+              <div
+                class:list={[
+                  'overflow-hidden rounded-none border border-rule bg-secondary',
+                  img.aspect === 'portrait' ? 'mx-auto max-w-xl' : '',
+                ]}
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  width={img.aspect === 'portrait' ? '429' : '1600'}
+                  height={img.aspect === 'portrait' ? '1600' : '1202'}
+                  loading="lazy"
+                  decoding="async"
+                  class="h-auto w-full object-cover"
+                />
+              </div>
+              <figcaption class="mt-3 text-center text-xs text-ink-subtle">
+                {img.caption}
+              </figcaption>
+            </figure>
+          ))}
+
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {data.explorationPoints.map((point, idx) => (
+              <div class="border border-rule bg-canvas p-6" data-animate="fade">
+                <span class="editorial-label font-bold text-ink">
+                  04.{idx + 1}
+                </span>
+                <h3 class="mt-3 text-base font-bold uppercase tracking-[-0.01em] text-ink">
+                  {point.title}
+                </h3>
+                <p class="mt-2.5 text-sm leading-[1.6] text-ink-subtle">
+                  {point.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="cs-outcomes" class="mt-14 border border-rule bg-secondary p-6 sm:p-8">
+          <h2 id="cs-outcomes" class="editorial-label font-bold text-ink">
+            05 // Deliverable Note
+          </h2>
+          <p class="m-0 mt-2.5 text-sm leading-[1.65] text-ink-subtle">
+            {data.outcomesNote}
+          </p>
+        </section>
+
+        <div class="mt-16 border-t border-rule pt-10 md:mt-20">
+          <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            {nextProject && (
+              <div>
+                <p class="editorial-label text-ink-subtle">Next Selected Study</p>
+                <a
+                  href={`/work/${nextProject.id}`}
+                  class="group mt-2 inline-flex items-baseline gap-3 text-2xl font-bold uppercase tracking-[-0.02em] text-ink no-underline transition-opacity hover:opacity-70 md:text-3xl"
+                >
+                  <span>{nextProject.data.title}</span>
+                  <span aria-hidden="true" class="text-xl transition-transform duration-200 group-hover:translate-x-1">→</span>
+                </a>
+              </div>
+            )}
+
+            <div class="flex flex-wrap gap-3">
+              <EditorialButton href="/#work" variant="outline" arrow="right">
+                All Projects
+              </EditorialButton>
+              <EditorialButton href="/#contact" variant="primary" arrow="up-right">
+                Start a Similar Project
+              </EditorialButton>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

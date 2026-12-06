@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import ServicesSection from '../components/sections/ServicesSection.astro';
+import KineticTicker from '../components/ui/KineticTicker.astro';
+import SelectedWorkSection from '../components/sections/SelectedWorkSection.astro';
+import ReviewsSection from '../components/sections/ReviewsSection.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import { SITE_CONFIG } from '../lib/site-config.js';
+---
+
+<BaseLayout
+  title={`${SITE_CONFIG.name} — Application & Website UI/UX Design Studio`}
+  description={SITE_CONFIG.description}
+  canonicalPath="/"
+  isHome={true}
+>
+  <HeroSection />
+  <ServicesSection />
+  <KineticTicker theme="dark" />
+  <SelectedWorkSection />
+  <ReviewsSection />
+  <ContactSection />
+</BaseLayout>

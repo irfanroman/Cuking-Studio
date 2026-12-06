@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" fill="none">
+  <rect width="960" height="620" fill="#141414"/>
+  <rect x="48" y="48" width="864" height="524" stroke="#F2EFE8" stroke-opacity="0.3" stroke-width="1.2"/>
+  <text x="80" y="92" fill="#F2EFE8" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="2">VELD // LOW-GLARE NIGHT SHIFT &amp; ALERT TAXONOMY</text>
+
+  <rect x="80" y="126" width="384" height="406" fill="#1E2221" stroke="#F2EFE8" stroke-opacity="0.25"/>
+  <text x="108" y="164" fill="#307768" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">NIGHT WARD MODE</text>
+  <rect x="108" y="188" width="328" height="96" fill="#141414" stroke="#307768" stroke-width="1.5"/>
+  <text x="128" y="226" fill="#F2EFE8" font-family="Inter, Helvetica, sans-serif" font-size="18" font-weight="700">escalation_tier_01</text>
+  <text x="128" y="254" fill="#CFC9C7" font-family="Inter, Helvetica, sans-serif" font-size="12">High-contrast non-color-solely status badges</text>
+  <rect x="108" y="308" width="328" height="88" stroke="#F2EFE8" stroke-opacity="0.2"/>
+  <rect x="108" y="416" width="328" height="88" stroke="#F2EFE8" stroke-opacity="0.2"/>
+
+  <rect x="496" y="126" width="384" height="406" fill="#F2EFE8"/>
+  <text x="524" y="164" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">DAYLIGHT ROUNDING MODE</text>
+  <rect x="524" y="188" width="328" height="96" fill="#CFC9C7" stroke="#141414" stroke-width="1.5"/>
+  <text x="544" y="226" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="18" font-weight="700">WCAG AAA Contrast Pair</text>
+  <text x="544" y="254" fill="#52504C" font-family="Inter, Helvetica, sans-serif" font-size="12">48x48px gloved-touch minimum tap targets</text>
+  <rect x="524" y="308" width="328" height="88" stroke="#141414"/>
+  <rect x="524" y="416" width="328" height="88" fill="#307768"/>
+</svg>

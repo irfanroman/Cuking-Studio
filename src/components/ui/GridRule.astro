@@ -1,0 +1,32 @@
+---
+import StarNode from './StarNode.astro';
+
+const {
+  starPosition = null,
+  starSize = 13,
+  class: className = '',
+} = Astro.props;
+
+const positionMap = {
+  left: 'left-[18%] md:left-[24%]',
+  centerLeft: 'left-[32%] md:left-[33.333%]',
+  centerRight: 'left-[68%] md:left-[66.666%]',
+  right: 'left-[78%] md:left-[75%]',
+};
+
+const starClass = starPosition ? positionMap[starPosition] || positionMap.left : null;
+---
+
+<div class:list={['relative w-full', className]} aria-hidden="true">
+  <div class="rule-h" data-animate="rule"></div>
+  {starClass && (
+    <span
+      class:list={[
+        'absolute top-1/2 -translate-x-1/2 -translate-y-1/2 text-ink',
+        starClass,
+      ]}
+    >
+      <StarNode size={starSize} />
+    </span>
+  )}
+</div>

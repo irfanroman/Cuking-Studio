@@ -1,0 +1,70 @@
+---
+import StarNode from './StarNode.astro';
+
+const {
+  index = '01',
+  eyebrow = '',
+  lineOne = '',
+  lineOneWeight = 'bold',
+  lineTwo = '',
+  lineTwoPrefix = '',
+  lead = '',
+  showStar = true,
+  id,
+} = Astro.props;
+---
+
+<div class="swiss-grid items-end gap-y-6 pt-2 md:pt-4">
+  <div class="col-span-4 md:col-span-6 lg:col-span-8 relative z-10">
+    <div class="mb-3 flex items-center gap-3 md:mb-4">
+      <span class="editorial-label font-bold text-ink">{index}</span>
+      <span class="h-px w-6 bg-rule" aria-hidden="true"></span>
+      {eyebrow && (
+        <span class="editorial-label text-ink-subtle">{eyebrow}</span>
+      )}
+    </div>
+
+    <h2 id={id} class="display-section uppercase text-ink" data-animate="heading">
+      <span class="reveal-mask">
+        <span class="reveal-line inline-flex items-center gap-2 md:gap-3.5">
+          {showStar && (
+            <StarNode size={18} class="mt-[-0.08em] hidden sm:inline-block" />
+          )}
+          <span class={lineOneWeight === 'regular' ? 'font-normal' : 'font-bold'}>
+            {lineOne}
+          </span>
+        </span>
+      </span>
+      {lineTwo && (
+        <span class="reveal-mask mt-1 pl-4 sm:pl-12 md:pl-20">
+          <span class="reveal-line inline-block">
+            {lineTwoPrefix && <span class="font-normal mr-2 text-ink-subtle">{lineTwoPrefix}</span>}
+            <span class="font-bold">{lineTwo}</span>
+          </span>
+        </span>
+      )}
+    </h2>
+  </div>
+
+  <!-- Dedicated Architectural Column for Giant Section Number (Zero Collision with Rules) -->
+  <div class="hidden md:col-span-2 md:flex md:justify-end lg:col-span-4">
+    <span
+      aria-hidden="true"
+      class="watermark-numeral block leading-none"
+      data-watermark-parallax
+    >
+      {index}
+    </span>
+  </div>
+
+  {lead && (
+    <div class="col-span-4 md:col-span-8 lg:col-span-6 relative z-10">
+      <p
+        class="editorial-indent text-[0.9375rem] leading-[1.6] text-ink-subtle md:text-base"
+        data-animate="fade"
+      >
+        {lead}
+      </p>
+    </div>
+  )}
+</div>

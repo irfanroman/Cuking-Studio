@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import GridRule from '../ui/GridRule.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import ProjectEntry from '../ui/ProjectEntry.astro';
+
+const rawProjects = await getCollection('projects');
+const projects = rawProjects.sort((a, b) => a.data.order - b.data.order);
+
+const featuredProject = projects.find((item) => item.data.featured) || projects[0];
+const supportingProjects = projects.filter((item) => item.id !== featuredProject?.id);
+---
+
+<section
+  id="work"
+  data-theme="dark"
+  aria-labelledby="work-heading"
+  class="bg-canvas py-16 text-ink md:py-24 lg:py-28"
+>
+  <div class="swiss-container">
+    <div class="mb-3 flex items-center justify-between" aria-hidden="true">
+      <span class="swiss-crosshair">+ 02</span>
+      <span class="swiss-crosshair">+</span>
+    </div>
+    <GridRule starPosition="centerRight" class="mb-10 md:mb-14" />
+
+    <SectionHeader
+      id="work-heading"
+      index="02"
+      eyebrow="Selected Work"
+      lineOne="Design in"
+      lineOneWeight="regular"
+      lineTwo="practice."
+    />
+
+    {featuredProject && (
+      <div class="mt-12 md:mt-16">
+        <ProjectEntry
+          project={featuredProject}
+          indexNumber="01"
+          variant="featured"
+        />
+      </div>
+    )}
+
+    {supportingProjects.length > 0 && (
+      <div class="mt-16 swiss-grid items-start gap-y-14 md:mt-24">
+        {supportingProjects.map((project, idx) => {
+          const isFirst = idx % 2 === 0;
+          const displayNum = `0${idx + 2}`;
+
+          return (
+            <div
+              class:list={[
+                'col-span-4 md:col-span-4',
+                isFirst
+                  ? 'lg:col-span-5'
+                  : 'lg:col-span-6 lg:col-start-7 lg:pt-16',
+              ]}
+            >
+              <ProjectEntry
+                project={project}
+                indexNumber={displayNum}
+                variant="supporting"
+              />
+            </div>
+          );
+        })}
+      </div>
+    )}
+  </div>
+</section>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" fill="none">
+  <rect width="960" height="620" fill="#EAE5DC"/>
+  <rect x="40" y="40" width="880" height="540" fill="#F2EFE8" stroke="#141414" stroke-width="1.5"/>
+  <line x1="40" y1="92" x2="920" y2="92" stroke="#141414" stroke-width="1"/>
+  <text x="72" y="72" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="2">KRONO // COMPONENT &amp; TOKEN SYSTEM HANDOFF</text>
+  <text x="748" y="72" fill="#307768" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="600" letter-spacing="1.5">FIGMA VARIABLES</text>
+
+  <rect x="72" y="128" width="256" height="416" fill="#141414"/>
+  <text x="96" y="166" fill="#CFC9C7" font-family="Inter, Helvetica, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4">DARK LEDGER SURFACE</text>
+  <rect x="96" y="192" width="208" height="64" fill="#307768"/>
+  <rect x="96" y="274" width="208" height="48" stroke="#F2EFE8" stroke-opacity="0.35"/>
+  <rect x="96" y="338" width="208" height="48" stroke="#F2EFE8" stroke-opacity="0.35"/>
+  <rect x="96" y="402" width="208" height="114" fill="#F2EFE8" opacity="0.08"/>
+
+  <rect x="356" y="128" width="532" height="196" stroke="#141414" stroke-width="1.2"/>
+  <text x="384" y="164" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">TYPOGRAPHIC HIERARCHY &amp; TABULAR NUMERALS</text>
+  <text x="384" y="224" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="40" font-weight="700" letter-spacing="-1">0123456789 · $ € £</text>
+  <text x="384" y="264" fill="#52504C" font-family="Inter, Helvetica, sans-serif" font-size="13">Zero-jitter tabular figures engineered for real-time cashflow tables.</text>
+
+  <rect x="356" y="348" width="254" height="196" fill="#CFC9C7" stroke="#141414" stroke-width="1.2"/>
+  <text x="384" y="384" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">APPROVAL STATES</text>
+  <rect x="384" y="408" width="198" height="32" fill="#141414"/>
+  <rect x="384" y="452" width="198" height="32" fill="#307768"/>
+  <rect x="384" y="496" width="198" height="28" fill="#F2EFE8" stroke="#141414"/>
+
+  <rect x="634" y="348" width="254" height="196" fill="#F2EFE8" stroke="#141414" stroke-width="1.2"/>
+  <text x="662" y="384" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">8-PT SPATIAL RHYTHM</text>
+  <g stroke="#307768" stroke-width="1.2">
+    <rect x="662" y="408" width="198" height="108" fill="#307768" fill-opacity="0.1"/>
+    <line x1="662" y1="444" x2="860" y2="444"/>
+    <line x1="662" y1="480" x2="860" y2="480"/>
+    <line x1="728" y1="408" x2="728" y2="516"/>
+    <line x1="794" y1="408" x2="794" y2="516"/>
+  </g>
+</svg>

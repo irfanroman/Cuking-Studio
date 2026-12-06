@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="680" viewBox="0 0 1280 680" fill="none">
+  <rect width="1280" height="680" fill="#181A19"/>
+  <!-- Architectural Light Grid on Dark Studio Backdrop -->
+  <g stroke="#F2EFE8" stroke-opacity="0.07" stroke-width="1">
+    <line x1="160" y1="0" x2="160" y2="680"/>
+    <line x1="320" y1="0" x2="320" y2="680"/>
+    <line x1="480" y1="0" x2="480" y2="680"/>
+    <line x1="640" y1="0" x2="640" y2="680"/>
+    <line x1="800" y1="0" x2="800" y2="680"/>
+    <line x1="960" y1="0" x2="960" y2="680"/>
+    <line x1="1120" y1="0" x2="1120" y2="680"/>
+    <line x1="0" y1="170" x2="1280" y2="170"/>
+    <line x1="0" y1="340" x2="1280" y2="340"/>
+    <line x1="0" y1="510" x2="1280" y2="510"/>
+  </g>
+
+  <!-- Desktop Treasury Workspace Window -->
+  <rect x="84" y="72" width="796" height="536" fill="#F2EFE8" stroke="#141414" stroke-width="2"/>
+  <rect x="84" y="72" width="196" height="536" fill="#EAE5DC" stroke="#141414" stroke-width="1.2"/>
+  <text x="112" y="116" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">KRONO OS</text>
+  <rect x="112" y="148" width="140" height="32" fill="#141414"/>
+  <text x="126" y="168" fill="#F2EFE8" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="600">01  Treasury</text>
+  <text x="126" y="206" fill="#52504C" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="500">02  Cashflow</text>
+  <text x="126" y="238" fill="#52504C" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="500">03  Approvals</text>
+  <text x="126" y="270" fill="#52504C" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="500">04  Ledger Rules</text>
+
+  <!-- Main Treasury Canvas -->
+  <text x="316" y="118" fill="#52504C" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="600" letter-spacing="1.8">NET LIQUIDITY POSITION // Q4</text>
+  <text x="316" y="168" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.5">$2,480,600.00</text>
+  <rect x="696" y="136" width="144" height="34" fill="#307768"/>
+  <text x="718" y="157" fill="#F2EFE8" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="600" letter-spacing="1">+ REBALANCE</text>
+
+  <line x1="316" y1="198" x2="840" y2="198" stroke="#141414" stroke-width="1"/>
+
+  <!-- Cashflow Curve -->
+  <rect x="316" y="224" width="524" height="186" fill="#141414"/>
+  <polyline points="348,368 412,342 478,350 548,292 618,306 692,262 764,274 812,244" fill="none" stroke="#307768" stroke-width="3"/>
+  <polyline points="348,382 412,374 478,366 548,354 618,348 692,336 764,330 812,318" fill="none" stroke="#CFC9C7" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="344" y="256" fill="#F2EFE8" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2">90-DAY RUNWAY PROJECTION</text>
+
+  <!-- Bottom Multi-Currency Cards -->
+  <rect x="316" y="434" width="164" height="136" fill="#F2EFE8" stroke="#141414" stroke-width="1.2"/>
+  <text x="336" y="464" fill="#52504C" font-family="Inter, Helvetica, sans-serif" font-size="10" font-weight="600">USD OPERATING</text>
+  <text x="336" y="502" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="22" font-weight="700">$1.62M</text>
+  <rect x="336" y="532" width="76" height="6" fill="#307768"/>
+
+  <rect x="496" y="434" width="164" height="136" fill="#CFC9C7" stroke="#141414" stroke-width="1.2"/>
+  <text x="516" y="464" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="10" font-weight="600">EUR RESERVE</text>
+  <text x="516" y="502" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="22" font-weight="700">€584K</text>
+  <rect x="516" y="532" width="56" height="6" fill="#141414"/>
+
+  <rect x="676" y="434" width="164" height="136" fill="#F2EFE8" stroke="#141414" stroke-width="1.2"/>
+  <text x="696" y="464" fill="#52504C" font-family="Inter, Helvetica, sans-serif" font-size="10" font-weight="600">SGD SETTLEMENT</text>
+  <text x="696" y="502" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="22" font-weight="700">S$310K</text>
+  <rect x="696" y="532" width="48" height="6" fill="#307768"/>
+
+  <!-- Companion iOS Approval Companion Frame -->
+  <rect x="928" y="96" width="268" height="488" fill="#307768" stroke="#F2EFE8" stroke-opacity="0.25" stroke-width="1.5"/>
+  <rect x="952" y="120" width="220" height="440" fill="#F2EFE8"/>
+  <text x="974" y="156" fill="#307768" font-family="Inter, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">MOBILE APPROVALS</text>
+  <text x="974" y="186" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="20" font-weight="700">3 Pending Sign-offs</text>
+  <rect x="974" y="210" width="176" height="92" fill="#141414"/>
+  <text x="990" y="238" fill="#CFC9C7" font-family="Inter, Helvetica, sans-serif" font-size="10">VENDOR BATCH #408</text>
+  <text x="990" y="266" fill="#F2EFE8" font-family="Inter, Helvetica, sans-serif" font-size="18" font-weight="700">$42,800.00</text>
+  <rect x="974" y="318" width="176" height="74" stroke="#141414"/>
+  <rect x="974" y="408" width="176" height="74" stroke="#141414"/>
+  <rect x="974" y="504" width="176" height="36" fill="#307768"/>
+</svg>

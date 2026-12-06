@@ -1,0 +1,47 @@
+---
+const {
+  review,
+  indexNumber = '01',
+} = Astro.props;
+
+const { data } = review;
+---
+
+<article
+  class="group swiss-grid items-start gap-y-6 border-b border-rule px-2 py-10 transition-colors duration-200 hover:bg-secondary/55 sm:px-4 md:py-14"
+  data-animate="fade"
+>
+  <div class="col-span-4 md:col-span-3 lg:col-span-4 flex flex-col justify-between gap-4">
+    <div class="flex items-center gap-3.5">
+      <div
+        aria-hidden="true"
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-control bg-secondary text-xs font-bold tracking-wider text-ink"
+      >
+        {data.initials || data.author.slice(0, 2).toUpperCase()}
+      </div>
+      <div>
+        <p class="m-0 text-sm font-bold text-ink">{data.author}</p>
+        <p class="m-0 mt-0.5 text-xs text-ink-subtle">
+          {data.role}, {data.company}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="editorial-label font-bold text-ink">{indexNumber}</span>
+      {!data.verified && (
+        <span class="rounded-none border border-control bg-secondary px-2 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.06em] text-ink-subtle">
+          Sample
+        </span>
+      )}
+    </div>
+  </div>
+
+  <div class="col-span-4 md:col-span-5 lg:col-span-8 lg:pl-6">
+    <blockquote class="m-0">
+      <p class="editorial-quote m-0 font-normal text-ink">
+        <span aria-hidden="true" class="mr-1 font-bold text-ink">“</span>{data.quote}<span aria-hidden="true" class="ml-0.5 font-bold text-ink">”</span>
+      </p>
+    </blockquote>
+  </div>
+</article>

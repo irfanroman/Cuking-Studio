@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#E6E1D8"/>
+  <rect x="24" y="24" width="752" height="472" stroke="#141414" stroke-width="1.2"/>
+  <line x1="24" y1="68" x2="776" y2="68" stroke="#141414" stroke-width="1"/>
+  <text x="48" y="51" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="2">01 // APPLICATION ARCHITECTURE &amp; COMPONENT SHEET</text>
+  <text x="648" y="51" fill="#307768" font-family="Inter, Helvetica, sans-serif" font-size="11" font-weight="600" letter-spacing="1.5">UI / UX ONLY</text>
+
+  <!-- 3 Connected Mobile Flow Screens -->
+  <rect x="56" y="104" width="186" height="352" fill="#F2EFE8" stroke="#141414" stroke-width="1.5"/>
+  <rect x="76" y="132" width="84" height="10" fill="#141414"/>
+  <rect x="76" y="152" width="136" height="6" fill="#858585"/>
+  <rect x="76" y="180" width="146" height="96" fill="#141414"/>
+  <polyline points="92,250 124,226 154,236 188,200 206,208" fill="none" stroke="#307768" stroke-width="2.5"/>
+  <rect x="76" y="294" width="146" height="44" stroke="#141414"/>
+  <rect x="76" y="350" width="146" height="44" stroke="#141414"/>
+  <rect x="76" y="410" width="146" height="28" fill="#307768"/>
+
+  <!-- Flow Connector Arrow -->
+  <line x1="242" y1="280" x2="298" y2="280" stroke="#307768" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <circle cx="298" cy="280" r="4" fill="#307768"/>
+
+  <rect x="302" y="104" width="186" height="352" fill="#141414" stroke="#141414" stroke-width="1.5"/>
+  <rect x="322" y="132" width="96" height="10" fill="#F2EFE8"/>
+  <rect x="322" y="164" width="146" height="72" fill="#307768"/>
+  <text x="336" y="192" fill="#F2EFE8" font-family="Inter, Helvetica, sans-serif" font-size="10" font-weight="600" letter-spacing="1.2">INTERACTIVE STATE</text>
+  <text x="336" y="216" fill="#F2EFE8" font-family="Inter, Helvetica, sans-serif" font-size="18" font-weight="700"> Confirm Transfer</text>
+  <rect x="322" y="256" width="146" height="52" stroke="#F2EFE8" stroke-opacity="0.35"/>
+  <rect x="322" y="322" width="146" height="52" stroke="#F2EFE8" stroke-opacity="0.35"/>
+  <rect x="322" y="408" width="146" height="30" fill="#F2EFE8"/>
+
+  <!-- Design System Spec Column -->
+  <rect x="532" y="104" width="212" height="352" fill="#F2EFE8" stroke="#141414" stroke-width="1.2"/>
+  <line x1="532" y1="146" x2="744" y2="146" stroke="#141414"/>
+  <text x="552" y="130" fill="#141414" font-family="Inter, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">TOKEN &amp; HANDOFF MATRIX</text>
+  <rect x="552" y="168" width="36" height="36" fill="#141414"/>
+  <rect x="598" y="168" width="36" height="36" fill="#307768"/>
+  <rect x="644" y="168" width="36" height="36" fill="#CFC9C7" stroke="#141414"/>
+  <rect x="690" y="168" width="36" height="36" fill="#F2EFE8" stroke="#141414"/>
+
+  <line x1="552" y1="228" x2="724" y2="228" stroke="#141414" stroke-opacity="0.25"/>
+  <text x="552" y="254" fill="#52504C" font-family="Inter, Helvetica, sans-serif" font-size="10" font-weight="600">Aa — Display / 32px / -0.02em</text>
+  <text x="552" y="280" fill="#52504C" font-family="Inter, Helvetica, sans-serif" font-size="10" font-weight="600">Aa — Body / 16px / 1.55 LH</text>
+  <rect x="552" y="308" width="172" height="34" fill="#141414"/>
+  <rect x="552" y="354" width="172" height="34" stroke="#141414" stroke-width="1.2"/>
+  <rect x="552" y="404" width="112" height="24" stroke="#141414"/>
+</svg>

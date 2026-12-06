@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+:root {
+  --theme-canvas: #F5F5F3;
+  --theme-secondary: #E8E8E5;
+  --theme-ink: #0D0D0D;
+  --theme-subtle: #595959;
+  --theme-rule: #1A1A1A;
+  --theme-control: #1A1A1A;
+  --theme-grid-line: rgba(13, 13, 13, 0.048);
+  --theme-watermark: rgba(13, 13, 13, 0.055);
+  --theme-error: #B42318;
+}
+
+[data-theme="dark"] {
+  --theme-canvas: #080808;
+  --theme-secondary: #111111;
+  --theme-ink: #F5F5F5;
+  --theme-subtle: #A0A0A0;
+  --theme-rule: #262626;
+  --theme-control: #383838;
+  --theme-grid-line: rgba(245, 245, 245, 0.042);
+  --theme-watermark: rgba(245, 245, 245, 0.06);
+  --theme-error: #F97066;
+}
+
+@theme inline {
+  --color-canvas: var(--theme-canvas);
+  --color-secondary: var(--theme-secondary);
+  --color-ink: var(--theme-ink);
+  --color-ink-subtle: var(--theme-subtle);
+  --color-accent: var(--theme-ink);
+  --color-muted: var(--theme-subtle);
+  --color-rule: var(--theme-rule);
+  --color-control: var(--theme-control);
+  --color-error: var(--theme-error);
+
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Anton", Impact, sans-serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--theme-rule);
+  }
+
+  html {
+    background-color: #080808;
+    color: var(--theme-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #0D0D0D;
+    color: #F5F5F3;
+  }
+
+  [data-theme="dark"] ::selection {
+    background-color: #F5F5F5;
+    color: #080808;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--theme-ink);
+    outline-offset: 3px;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 2rem;
+  }
+}
+
+/* Swiss International Typographic Grid & Architectural Guide Lines */
+.swiss-container {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 2.3vw, 44px);
+}
+
+/* Subtle Corner Crosshairs (+) */
+.swiss-crosshair {
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--theme-subtle);
+  opacity: 0.55;
+  user-select: none;
+  pointer-events: none;
+}
+
+.swiss-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .swiss-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .swiss-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+}
+
+/* Fluid Swiss Display & Editorial Typography */
+.display-masthead {
+  font-size: clamp(2.65rem, 8.5vw, 7.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.038em;
+}
+
+.display-section {
+  font-size: clamp(1.75rem, 5.2vw, 4.35rem);
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+}
+
+.display-anton {
+  font-family: var(--font-display);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.watermark-numeral {
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 9.5vw, 8.75rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  color: var(--theme-watermark);
+  user-select: none;
+  pointer-events: none;
+}
+
+.editorial-quote {
+  font-size: clamp(1.1875rem, 2.75vw, 2.5rem);
+  line-height: 1.3;
+  letter-spacing: -0.022em;
+}
+
+.editorial-indent {
+  text-indent: clamp(2.25rem, 4.5vw, 4.25rem);
+}
+
+.editorial-label {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline Structural Rules */
+.rule-h {
+  height: 1px;
+  width: 100%;
+  background-color: var(--theme-rule);
+  transform-origin: left center;
+}
+
+/* Kinetic Typography Ticker */
+@keyframes swiss-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.kinetic-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: swiss-marquee 28s linear infinite;
+}
+
+.kinetic-wrap:hover .kinetic-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-track {
+    animation: none;
+  }
+}
+
+/* Tactile Editorial Grain Overlay */
+.editorial-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.032;
+  mix-blend-mode: overlay;
+}
+
+/* Desktop Floating Cursor Case Badge */
+.case-cursor-badge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0) scale(0.85);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  background-color: #F5F5F5;
+  color: #080808;
+  border: 1px solid #080808;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.case-cursor-badge.is-active {
+  opacity: 1;
+  transform: translate3d(-50%, -50%, 0) scale(1);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .case-cursor-badge {
+    display: none !important;
+  }
+}
+
+/* Skip Link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  background-color: #F5F5F5;
+  color: #080808;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Masked Typography Reveal Container */
+.reveal-mask {
+  overflow: hidden;
+  display: block;
+}

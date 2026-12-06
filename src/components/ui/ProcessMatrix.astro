@@ -1,0 +1,60 @@
+---
+const steps = [
+  {
+    num: '01',
+    phase: 'Brief & Flow',
+    detail: 'Scope, architecture & user journeys',
+  },
+  {
+    num: '02',
+    phase: 'Wireframe',
+    detail: 'Grid layout & structural blueprint',
+  },
+  {
+    num: '03',
+    phase: 'Prototype',
+    detail: 'High-craft UI & clickable interactions',
+  },
+  {
+    num: '04',
+    phase: 'Handoff',
+    detail: 'Design tokens & component specs',
+  },
+];
+---
+
+<div class="mt-20 md:mt-28" data-animate="fade">
+  <div class="mb-4 flex items-center justify-between">
+    <span class="editorial-label font-bold text-ink">
+      Studio Workflow // 01–04
+    </span>
+    <span class="swiss-crosshair" aria-hidden="true">+ + +</span>
+  </div>
+
+  <div class="grid grid-cols-1 border-t border-l border-rule sm:grid-cols-2 lg:grid-cols-4">
+    {steps.map((step) => (
+      <div class="group relative flex flex-col justify-between gap-6 border-r border-b border-rule bg-canvas p-5 transition-colors duration-200 hover:bg-ink hover:text-canvas active:bg-ink active:text-canvas sm:gap-8 sm:p-7">
+        <div class="flex items-center justify-between">
+          <span class="display-anton text-3xl text-ink transition-colors duration-200 group-hover:text-canvas md:text-4xl">
+            {step.num}
+          </span>
+          <span
+            aria-hidden="true"
+            class="text-sm font-bold text-ink-subtle transition-all duration-200 group-hover:translate-x-1 group-hover:text-canvas"
+          >
+            →
+          </span>
+        </div>
+
+        <div>
+          <h3 class="m-0 text-base font-bold uppercase tracking-[0.02em] text-ink transition-colors duration-200 group-hover:text-canvas">
+            {step.phase}
+          </h3>
+          <p class="m-0 mt-1.5 text-xs leading-[1.5] text-ink-subtle transition-colors duration-200 group-hover:text-canvas/75">
+            {step.detail}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

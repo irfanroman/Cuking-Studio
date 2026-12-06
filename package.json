@@ -1,0 +1,26 @@
+{
+  "name": "cuking-studio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cuking Studio — Independent UI/UX application & website design studio",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.2.1",
+    "@astrojs/sitemap": "^3.3.0",
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource/anton": "^5.3.0",
+    "@tailwindcss/vite": "^4.0.14",
+    "astro": "^5.5.2",
+    "gsap": "^3.12.7",
+    "lucide-react": "^0.483.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

@@ -1,0 +1,80 @@
+---
+import { SITE_CONFIG } from '../../lib/site-config.js';
+import GridRule from '../ui/GridRule.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import SocialIcons from '../ui/SocialIcons.astro';
+import ContactForm from '../ui/ContactForm.jsx';
+---
+
+<section
+  id="contact"
+  data-theme="dark"
+  aria-labelledby="contact-heading"
+  class="bg-canvas pt-16 pb-10 text-ink md:pt-24 md:pb-14 lg:pt-28"
+>
+  <div class="swiss-container">
+    <!-- Monumental Anton Callout Above Contact Section -->
+    <a
+      href="#inquiry-name"
+      class="group mb-14 flex items-center justify-between gap-4 border border-rule bg-secondary px-5 py-6 text-ink no-underline transition-colors duration-200 hover:bg-ink hover:text-canvas active:bg-ink active:text-canvas sm:gap-6 sm:px-8 md:mb-20 md:py-10"
+      data-animate="fade"
+    >
+      <div>
+        <span class="editorial-label block text-ink-subtle transition-colors duration-200 group-hover:text-canvas/70">
+          Next Step // Collaboration
+        </span>
+        <span class="display-anton mt-2 block text-[clamp(1.55rem,6vw,5.25rem)] text-ink transition-colors duration-200 group-hover:text-canvas">
+          LET'S BUILD SOMETHING INTENTIONAL.
+        </span>
+      </div>
+      <span
+        aria-hidden="true"
+        class="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-control text-xl font-bold transition-all duration-200 group-hover:translate-y-1 group-hover:border-canvas group-hover:text-canvas sm:h-16 sm:w-16 sm:text-3xl"
+      >
+        ↓
+      </span>
+    </a>
+
+    <div class="mb-3 flex items-center justify-between" aria-hidden="true">
+      <span class="swiss-crosshair">+ 04</span>
+      <span class="swiss-crosshair">+</span>
+    </div>
+    <GridRule starPosition="right" class="mb-10 md:mb-14" />
+
+    <SectionHeader
+      id="contact-heading"
+      index="04"
+      eyebrow="Contact"
+      lineOne="Let's make something"
+      lineOneWeight="regular"
+      lineTwo="meaningful."
+    />
+
+    <div class="mt-12 swiss-grid items-start gap-y-10 md:mt-16">
+      <div class="col-span-4 md:col-span-8 lg:col-span-4 space-y-8 lg:pr-6" data-animate="fade">
+        <div class="border-t border-rule pt-5">
+          <p class="editorial-label text-ink-subtle">Direct Email</p>
+          <a
+            href={`mailto:${SITE_CONFIG.email}`}
+            class="mt-2 inline-block text-lg font-bold tracking-[-0.01em] text-ink underline underline-offset-4 transition-opacity hover:opacity-75"
+          >
+            {SITE_CONFIG.email}
+          </a>
+        </div>
+
+        <div class="border-t border-rule pt-5">
+          <p class="editorial-label mb-3 text-ink-subtle">Social</p>
+          <SocialIcons />
+        </div>
+      </div>
+
+      <div class="col-span-4 md:col-span-8 lg:col-span-8">
+        <ContactForm
+          client:visible
+          accessKey={SITE_CONFIG.web3FormsAccessKey}
+          fallbackEmail={SITE_CONFIG.email}
+        />
+      </div>
+    </div>
+  </div>
+</section>

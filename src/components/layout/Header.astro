@@ -1,0 +1,62 @@
+---
+import { SITE_CONFIG } from '../../lib/site-config.js';
+const { isHome = false } = Astro.props;
+const homeAnchor = (id) => isHome ? `#${id}` : `/#${id}`;
+const links = [
+  { label: 'Home', href: homeAnchor('top') },
+  { label: 'Services', href: homeAnchor('services') },
+  { label: 'Work', href: homeAnchor('work') },
+];
+---
+
+<header class="studio-header" data-studio-header>
+  <a class="studio-wordmark" href={isHome ? '#top' : '/'} aria-label="Cuking Studio — Home" data-hero-nav>CUKING STUDIO.</a>
+  <nav class="studio-nav" aria-label="Primary navigation">
+    {links.map((link) => <a href={link.href} data-hero-nav>{link.label}</a>)}
+    <details class="studio-about" data-hero-nav>
+      <summary>About</summary>
+      <div class="studio-about-panel">
+        <p class="studio-about-label">Independent by design.</p>
+        <p>{SITE_CONFIG.description}</p>
+        <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email} <span aria-hidden="true">↗</span></a>
+      </div>
+    </details>
+    <a href={homeAnchor('contact')} data-hero-nav>Contact <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<script>
+  const about = document.querySelector('.studio-about');
+  if (about) {
+    document.addEventListener('click', (event) => {
+      if (!about.contains(event.target)) about.removeAttribute('open');
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && about.hasAttribute('open')) {
+        about.removeAttribute('open');
+        about.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .studio-header { position: relative; z-index: 40; min-height: 80px; display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 14px clamp(20px, 2.3vw, 44px); background: #080808; color: #f5f5f5; }
+  .studio-wordmark { font-size: 16px; font-weight: 750; letter-spacing: -.06em; white-space: nowrap; text-decoration: none; }
+  .studio-nav { display: flex; align-items: center; gap: clamp(24px, 3.4vw, 64px); font-size: 12px; font-weight: 500; }
+  .studio-nav > a, .studio-about summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: none; color: #a0a0a0; transition: color .2s; }
+  .studio-nav > a:hover, .studio-about summary:hover, .studio-about[open] summary { color: #f5f5f5; }
+  .studio-nav > a:last-child { color: #f5f5f5; gap: 12px; }
+  .studio-header :focus-visible { outline-color: #f5f5f5; }
+  .studio-about summary { list-style: none; }
+  .studio-about summary::-webkit-details-marker { display: none; }
+  .studio-about-panel { position: absolute; right: clamp(20px, 2.3vw, 44px); top: calc(100% - 1px); width: min(420px, calc(100vw - 40px)); padding: 28px; background: #080808; border: 1px solid #262626; color: #a0a0a0; line-height: 1.7; }
+  .studio-about-label { margin: 0 0 16px; font-size: 22px; font-weight: 600; letter-spacing: -.04em; color: #f5f5f5; }
+  .studio-about-panel a { display: inline-block; margin-top: 18px; color: #f5f5f5; text-underline-offset: 4px; }
+  @media (max-width: 767px) {
+    .studio-header { min-height: 108px; display: block; padding-top: 19px; padding-bottom: 4px; }
+    .studio-wordmark { display: inline-flex; min-height: 25px; font-size: 14px; }
+    .studio-nav { justify-content: space-between; gap: 12px; margin-top: 9px; font-size: 11px; }
+    .studio-nav > a:last-child { gap: 5px; }
+  }
+</style>

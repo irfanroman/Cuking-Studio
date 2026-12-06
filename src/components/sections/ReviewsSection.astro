@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE_CONFIG } from '../../lib/site-config.js';
+import GridRule from '../ui/GridRule.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import ReviewEntry from '../ui/ReviewEntry.astro';
+
+const allReviews = await getCollection('testimonials');
+const visibleReviews = allReviews.filter(
+  (entry) => entry.data.verified || SITE_CONFIG.showPlaceholderReviews
+);
+---
+
+<section
+  id="reviews"
+  aria-labelledby="reviews-heading"
+  class="bg-canvas py-16 text-ink md:py-24 lg:py-28"
+>
+  <div class="swiss-container">
+    <div class="mb-3 flex items-center justify-between" aria-hidden="true">
+      <span class="swiss-crosshair">+ 03</span>
+      <span class="swiss-crosshair">+</span>
+    </div>
+    <GridRule starPosition="centerLeft" class="mb-10 md:mb-14" />
+
+    <SectionHeader
+      id="reviews-heading"
+      index="03"
+      eyebrow="Reviews"
+      lineOne="Good design starts"
+      lineOneWeight="bold"
+      lineTwoPrefix="with good"
+      lineTwo="collaboration."
+    />
+
+    {visibleReviews.length > 0 ? (
+      <div class="mt-10 border-t border-rule md:mt-14">
+        {visibleReviews.map((review, index) => (
+          <ReviewEntry
+            review={review}
+            indexNumber={`0${index + 1}`}
+          />
+        ))}
+      </div>
+    ) : (
+      <div class="mt-10 rounded-none border border-rule bg-secondary p-8 sm:p-10">
+        <p class="m-0 max-w-xl text-base leading-[1.6] text-ink">
+          Verified client reviews will be published here. References are available upon request.
+        </p>
+      </div>
+    )}
+  </div>
+</section>

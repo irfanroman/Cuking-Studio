@@ -1,0 +1,38 @@
+---
+import StarNode from './StarNode.astro';
+
+const {
+  theme = 'dark',
+  items = [
+    'APPLICATION UI/UX',
+    'WEBSITE DESIGN',
+    'INTERACTIVE PROTOTYPES',
+    'DESIGN SYSTEMS',
+    'USER FLOWS & WIREFRAMES',
+    'FIGMA HANDOFF',
+  ],
+} = Astro.props;
+
+const repeatedItems = [...items, ...items];
+---
+
+<div
+  data-theme={theme === 'dark' ? 'dark' : undefined}
+  class="kinetic-wrap overflow-hidden border-y border-rule bg-secondary py-3.5 text-ink select-none"
+  aria-hidden="true"
+>
+  <div class="kinetic-track items-center">
+    {[0, 1].map(() => (
+      <div class="flex shrink-0 items-center">
+        {repeatedItems.map((label) => (
+          <span class="inline-flex items-center gap-6 pr-6 text-xs font-bold uppercase tracking-[0.16em] text-ink md:gap-8 md:pr-8 md:text-sm">
+            <span>{label}</span>
+            <span class="text-ink-subtle">
+              <StarNode size={11} />
+            </span>
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,66 @@
+---
+import { SITE_CONFIG } from '../../lib/site-config.js';
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['flex items-center gap-2', className]} aria-label="Studio social channels">
+  {SITE_CONFIG.socials.map((social) => {
+    const iconContent =
+      social.id === 'dribbble' ? (
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.65"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" />
+          <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" />
+          <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72" />
+        </svg>
+      ) : (
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.65"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+        </svg>
+      );
+
+    return social.href ? (
+      <a
+        href={social.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Cuking Studio on ${social.label}`}
+        class="inline-flex h-9 w-9 items-center justify-center border border-control text-ink transition-colors duration-150 hover:border-ink hover:bg-ink hover:text-canvas"
+      >
+        {iconContent}
+      </a>
+    ) : (
+      <span
+        role="img"
+        aria-label={`${social.label} icon`}
+        title={social.label}
+        class="inline-flex h-9 w-9 items-center justify-center border border-control text-ink transition-colors duration-150 hover:border-ink hover:bg-ink hover:text-canvas"
+      >
+        {iconContent}
+      </span>
+    );
+  })}
+</div>
